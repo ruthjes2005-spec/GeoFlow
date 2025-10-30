@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GeoFlow</title>
+  
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+  
+     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style2.css" />
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <img src="logo_upn.png" alt="Logo" class="logo-img">
+      Geo<span>Flow</span>
+    </div>
+    <nav>
+      <ul class="nav-links">
+        <li id="nav-home" class="nav-item active"><a>Beranda</a></li>
+        <li id="nav-maps" class="nav-item"><a>Peta</a></li>
+        <li id="nav-info" class="nav-item"><a>Informasi</a></li>
+      </ul>
+    </nav>
+  </header>
+
+ 
+  <!-- Halaman Home -->
+  <main id="home-content">
+     <section class="hero">
+      <div class="text-content">
+        <div class="logos"></div>
+        <img src="logo_upn.png" height="100" alt="logo">
+        <img src="logo_bbws.png" height="100" alt="logo">
+         <h1>WebGIS Saluran Air Orde 4</h1>
+      <p><strong>Wilayah Sungai Progo-Opak-Serang</strong></p>
+      <p>Balai Besar Wilayah Sungai Serayu Opak</p>
+      <p class="subtitle">Proyek Kerja Praktik – Teknik Geomatika UPN “Veteran” Yogyakarta</p>
+      <button class="cta-button">LIHAT PETA</button>
+
+      </div>
+    </section>
+  </main>
+  
+  <!-- Halaman Maps -->
+<main id="map-content" class="hidden">
+  <div class="map-container">
+
+<button id="toggle-routing">🚗 Rute</button>
+<div id="routing-box" class="routing-box hidden">
+
+  <h3>Cari Rute</h3>
+  <label>Lokasi Awal:</label>
+  <input type="text" id="start-input" placeholder="Klik peta atau ketik koordinat"/>
+  
+  <label>Lokasi Tujuan:</label>
+  <input type="text" id="end-input" placeholder="Klik peta atau ketik koordinat"/>
+  
+  <label>Mode Transportasi:</label>
+  <select id="mode-select">
+    <option value="driving">Kendaraan</option>
+    <option value="foot">Berjalan Kaki</option>
+    <option value="cycling">Sepeda</option>
+  </select>
+  
+  <button id="route-btn">Tampilkan Rute</button>
+  <button id="clear-btn">Hapus</button>
+</div>
+
+<div id="map"></div> 
+  <aside class="sidebar-right" id="sidebar">
+    <h2>Filter Peta</h2>
+      <!-- Filter kategori -->
+  <div class="filter-card">
+    <h3><i class="fas fa-filter"></i> Kategori</h3>
+    <select id="type-filter-select" class="custom-select">
+      <option value="all">Semua Tipe</option>
+      <option value="Sungai">Sungai</option>
+      <option value="Drainase">Drainase</option>
+      <option value="Saluran Irigasi">Saluran Irigasi</option>
+    </select>
+  </div>
+
+  <!-- Filter nama DAS -->
+  <div class="filter-card">
+    <h3><i class="fas fa-map"></i> Nama DAS</h3>
+   <select id="das-filter-select" class="custom-select">
+  <option value="all">Semua DAS</option>
+  <option value="Progo">Progo</option>
+  <option value="Opak">Opak</option>
+  <option value="Serang">Serang</option>
+  <option value="BuhPutih">Buhputih</option>
+  <option value="Bribin">Bribin</option>
+  <option value="Seropan">Seropan</option>
+</select>
+
+  </div>
+
+  <!-- Total panjang -->
+  <div class="filter-card">
+    <h3><i class="fas fa-ruler-combined"></i> Total Panjang</h3>
+    <p><span id="total-length">0</span> meter</p>
+  </div>
+
+  <!-- Tombol reset filter -->
+<div class="filter-card">
+  <button id="reset-filter" class="custom-select" style="cursor:pointer;">
+    🔄 Reset Filter
+  </button>
+</div>
+
+  <!-- Panel informasi -->
+  <div id="DAS-info" class="info-panel hidden">
+    <div class="card">
+      <div class="card-header">
+        <h3 id="info-title">Informasi DAS</h3>
+      </div>
+      <div class="card-body">
+        <p><i class="fas fa-water"></i> <strong>WS:</strong> <span id="info-ws"></span></p>
+        <p><i class="fas fa-layer-group"></i> <strong>Orde:</strong> <span id="info-orde"></span></p>
+        <p><i class="fas fa-stream"></i> <strong>Kategori:</strong> <span id="info-kategori"></span></p>
+        <p><i class="fas fa-ruler"></i> <strong>Panjang:</strong> <span id="info-leng"></span></p>
+        <p><i class="fas fa-map-marked-alt"></i> <strong>Nama DAS:</strong> <span id="info-namadas"></span></p>
+      </div>
+    </div>
+  </div>
+</aside>
+<button id="toggle-sidebar" aria-label="Luaskan panel samping">⮜</button>
+  </div>
+</main>
+
+<!-- Halaman Informasi -->
+<main id="info-content" class="hidden">
+  <!-- Halaman 1 -->
+  <section id="info-page-1" class="info-page">
+    <h1>Tentang WebGIS</h1>
+    <p>
+      WebGIS ini dibuat sebagai hasil akhir kerja praktik mahasiswa
+      <strong>Program Studi Teknik Geomatika, UPN "Veteran" Yogyakarta</strong> di
+      <strong>BBWS Serayu Opak</strong>. WebGIS ini memvisualisasikan saluran air orde 4 yang 
+      terdapat di Wilayah Progo-Opak-Serang.
+      <!-- ...isi sampai sebelum “DAS Orde 4 …” -->
+    </p>
+    <p>Pembuatan WebGIS ini menggunakan Leaflet.js sebagai pustaka utama pemetaan, 
+      dengan dukungan Leaflet Routing Machine untuk fitur pencarian rute. Proses pengembangan 
+      dilakukan menggunakan Visual Studio Code (VSCode) sebagai code editor. Data spasial yang 
+      digunakan berasal dari BBWS Serayu Opak dan batas administrasi dari Ina Geoportal, sedangkan 
+      dasar klasifikasi saluran air diperoleh melalui Google My Maps dan Google Earth.
+    </p>
+    <p>
+     Layer saluran air yang ditampilkan pada halaman peta telah diklasifikasikan menjadi 
+     tiga kelas, yaitu sungai, saluran irigasi, dan drainase, sehingga menghasilkan data 
+     yang sudah terdefinisi dengan jelas. 
+    </p>
+    <h2>Panduan Penggunaan</h2>
+    <ul>
+      <li><strong>Filter Peta:</strong> Gunakan menu filter untuk memilih kategori (Sungai, Drainase, Saluran Irigasi) atau Nama DAS.</li>
+      <li><strong>Panel Informasi:</strong> Klik salah satu elemen peta untuk menampilkan detail DAS (WS, Orde, Kategori, Panjang, Nama DAS).</li>
+      <li><strong>Fitur Rute:</strong> Gunakan tombol <em>🚗 Rute</em> untuk menampilkan kotak pencarian jalur. Klik peta untuk memilih titik awal & tujuan, lalu pilih mode transportasi (kendaraan, berjalan kaki, atau sepeda).</li>
+      <li><strong>Layer Peta:</strong> Pilih basemap (Default, Satelit, Mode Gelap, atau Topografi) sesuai kebutuhan analisis.</li>
+    </ul>
+
+    <h2>Profil BBWS Serayu Opak</h2>
+    <p>
+       Balai Besar Wilayah Sungai adalah Unit Pelaksana Teknis (UPT) di lingkungan Kementerian Pekerjaan Umum 
+       dan Perumahan Rakyat, berada di bawah dan bertanggung jawab kepada Direktur Jenderal Sumber Daya Air, 
+       Berdasarkan Peraturan Menteri Pekerjaan Umum Dan Perumahan Rakyat Republik Indonesia Nomor 26 Tahun 2020, 
+       menetapkan Balai Besar Wilayah Sungai Serayu Opak berubah dari tipe B menjadi tipe A.
+    </p>
+    <div class="info-images">
+      <img src="logo_bbws.png" alt="Logo BBWS" class="info-logo">
+    </div>  
+    <p>
+      Organisasi Balai Besar Wilayah Sungai Serayu Opak dimulai dari Ex. Satuan Kerja Non Vertikal Tertentu (SNVT). 
+      Satuan Kerja Non Vertikal tersebut kemudian melebur menjadi satu dengan nama Balai Besar Wilayah Sungai Serayu Opak, 
+      Balai Besar Wilayah Sungai Serayu Opak yang dibentuk tahun 2006 yang lalu berkembang menjadi 4 Bidang dan 5 Satuan 
+      Kerja di Tahun 2020: Bidang KPISDA, Bidang PJSA, Bidang PJPA, Bidang OP, Satker BBWS SO, SNVT PJSA SO, SNVT PJPA SO, 
+      Satker OP SDA SO, dan SNVT Pembangunan Bendungan BBWS SO.
+    </p>
+    <p>
+    Balai Besar Wilayah Sungai Serayu Opak merupakan unit
+    pelaksana teknis di bawah Direktorat Jenderal Sumber
+    Daya Air yang bertanggung jawab atas pengelolaan
+    sumber daya air di dua wilayah sungai, yaitu Wilayah
+    Sungai Serayu-Bogowonto dan Wilayah Sungai Progo-Opak-Serang. BBWSSO berkantor pusat di Depok, Sleman,
+    Daerah Istimewa Yogyakarta.
+    </p>
+
+  <div class="nav-info-btn">
+      <button id="next-info">Halaman Berikutnya ➡</button>
+    </div>
+  </section>
+ <!-- Halaman 2 -->
+  <section id="info-page-2" class="info-page hidden">
+    <h2>Daerah Aliran Sungai (DAS)</h2>
+    <p>
+     Daerah Aliran Sungai (DAS)/Daerah Pengaliran Sungai 
+     (DPS) atau drainage basin adalah suatu daerah yang terhampar 
+     di sisi kiri dan kanan dari suatu aliran sungai, dimana semua 
+     anak sungai yang terdapat di sebelah kanan dan kiri sungai 
+     bermuara ke dalam suatu sungai induk. Seluruh hujan yang 
+     terjadi didalam suatu drainage basin, semua airnya akan mengisi 
+     sungai yang terdapat di dalam DAS tersebut. Oleh sebab itu, areal 
+     DAS juga merupakan daerah tangkapan hujan atau disebut catcment area. 
+     Semua air yang mengalir melalui sungai bergerak meninggalkan daerah tangkapan 
+     sungai dengan atau tampa memperhitungkan jalan yang ditempuh sebelum mencapai 
+     limpasan (run off). (Mulyo, 2004).
+    </p>
+    <p>
+      Pada hasil yang ditampilkan, saluran air (sungai, drainase, dan saluran irigasi) 
+      termasuk ke dalam wilayah sungai Progo-Opak-Serang. Pada wilayah sungai Progo-Opak-Serang, 
+      terdapat 6 Daerah Aliran Sungai (DAS), yaitu :
+      <ul>
+      <li>Progo</li>
+      <li>Opak</li>
+      <li>Serang</li>
+      <li>Seropan</li>
+      <li>Buhputih</li>
+      <li>Bribin</li>
+      </ul>
+    </p>
+    
+       
+    <h3 class="map-title">Peta Saluran Air Orde 4 di Wilayah Sungai Progo-Opak-Serang</h3>
+    <div class="info-images">
+      <img src="BETUL DONG.png" alt="Peta Saluran Air Orde 4" class="info-map">
+    </div>
+    <p class="map-caption">
+    Peta ini menampilkan saluran air orde 4 di Wilayah Sungai Progo-Opak-Serang. 
+    Terlihat batas DAS yang terdiri dari enam DAS: Progo, Opak, Serang, Seropan, Bribin, dan Buhputih.
+    Peta dibuat menggunakan <strong>ArcGIS</strong> dengan data dari <strong>BBWS Serayu Opak</strong> 
+     dan batas administrasi dari <strong>Ina Geoportal</strong>.
+    </p>
+
+        <div class="nav-info-btn">
+      <button id="prev-info">⬅ Kembali</button>
+    </div>
+    </section>
+</main>
+
+  <footer>
+    <p>&copy; 2025 - Ruth Joy Ernes Sitorus</p>
+    <p>Program Studi Teknik Geomatika, UPN "Veteran" Yogyakarta</p>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+<link
+  rel="stylesheet"
+  href="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-machine.css"
+/>
+<script src="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-machine.js"></script>
+
+  <script src="script2.js"></script>
+</body>
+</html>
+>

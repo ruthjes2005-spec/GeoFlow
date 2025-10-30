@@ -1,0 +1,717 @@
+/* Reset */
+body, html {
+  font-family: 'Roboto', sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+   background: linear-gradient(90deg, #005aa7, #00c6ff);
+  color: #fff;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+}
+.logo span {
+  color: #ffd700;
+}
+.logo-img {
+  height: 40px;
+  margin-right: 10px;
+  vertical-align: middle;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.nav-item a {
+  color: white;
+  text-decoration: none;
+  cursor: pointer;
+  font-weight: 600; /* buat teks lebih tebal */
+  letter-spacing: 0.3px; /* opsional: sedikit jarak antar huruf biar elegan */
+}
+
+.nav-item.active a {
+  border-bottom: 2px solid yellow;
+}
+
+.about {
+  margin: 10px auto;
+  padding: 8px 20px;  /* beri jarak sedikit dalam */
+  font-size: 13px;
+  color: #3449c4;
+  max-width: 900px;   /* biar tidak terlalu melebar */
+}
+
+.about p {
+  margin: 0;
+  line-height: 1.5;
+  white-space: normal;       /* biar teks bisa pindah baris */
+  text-align: center;        /* supaya tetap di tengah */
+  word-wrap: break-word;     /* pecah kata panjang kalau perlu */
+}
+
+
+
+footer {
+  position: relative;   /* biar mengikuti alur konten */
+  bottom: auto;         /* hapus paksa dari absolute */
+  width: 100%;
+  text-align: center;
+  font-size: 12px;
+  color: #888;
+  padding: 10px 0;
+  background: #f9f9f9;  /* opsional biar beda dari konten */
+}
+
+
+/* Hero section */
+.hero {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: calc(100vh - 60px);
+  background: 
+    linear-gradient(to right, rgba(0,90,167,0.85), rgba(255,253,228,0.85)),
+    url("gambarpeta.jpg") center/cover no-repeat;
+  color: #fff;
+  text-align: center;
+  position: relative;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.3); /* efek overlay gelap */
+}
+.text-content {
+  position: relative;
+  z-index: 1;
+}
+.hero h1 {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.2; /* judul lebih rapat */
+  background: linear-gradient(90deg, #ffd700, #ffffff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero .text-content p {
+  font-size: 18px !important;
+  margin: 0.0001 !important;
+  line-height: 1.1 !important;
+}
+
+.cta-button {
+  padding: 12px 25px;
+  font-size: 18px;
+  margin-top: 20px;
+  background: #ffd700;
+  color: #333;
+  border: none;
+  cursor: pointer;
+  border-radius: 30px;
+  font-weight: bold;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  transition: all 0.3s ease;
+}
+.cta-button:hover {
+  background: #ffcc00;
+  transform: scale(1.05);
+}
+
+/* Map layout */
+.map-container {
+  display: flex;
+  height: calc(100vh - 60px);
+}
+
+/* sidebar normal */
+.sidebar-right {
+  width: 280px;
+  padding: 15px;
+  background: #f5f5f5;
+  border-left: 1px solid #ddd;
+  transition: width 0.3s ease, padding 0.3s ease;
+  overflow-y: auto;
+}
+
+/* sidebar collapsed → width:0 */
+.sidebar-right.collapsed {
+  width: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  overflow: hidden !important;
+}
+
+
+/* Tombol toggle */
+#toggle-sidebar {
+  position: absolute;
+  top: 70px;
+  right: 280px; /* sejajar dengan sidebar */
+  z-index: 2100;
+  background: #005aa7;
+  color: #fff;
+  border: none;
+  border-radius: 6px 0 0 6px;
+  padding: 6px 8px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: right 0.3s ease;
+}
+
+/* Saat sidebar collapsed, tombol ikut geser ke tepi layar */
+.sidebar-right.collapsed + #toggle-sidebar {
+  right: 0;
+}
+
+
+#map {
+  flex: 1;
+  height: 100%;
+}
+.filter-group {
+  margin-bottom: 20px;
+}
+.custom-select {
+  width: 100%;
+  padding: 5px;
+}
+.hidden {
+  display: none;
+}
+
+/* Info panel */
+#DAS-info {
+  background: white;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+}
+
+/* Card style untuk info panel */
+.info-panel .card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  margin-top: 10px;
+  }
+
+
+.info-panel .card-header {
+  background: #0078d7; /* biru modern */
+  color: white;
+  padding: 10px 15px;
+}
+
+.info-panel .card-header h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.info-panel .card-body {
+  padding: 15px;
+}
+
+.info-panel .card-body p {
+  margin: 8px 0;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.info-panel .card-body i {
+  color: #0078d7; /* ikon warna biru */
+}
+
+/* Halaman Informasi */
+.info-page {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 20px;
+  background: #f8fbff;   /* biru muda */
+  border-radius: 10px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+  text-align: left;
+  border-left: 4px solid #00a0d6;
+
+}
+
+.info-page h1 {
+  font-size: 28px;
+  margin-bottom: 15px;
+  color: #005aa7; /* biru sesuai tema header */
+}
+
+.info-page h2 {
+  font-size: 22px;
+  margin-top: 20px;
+  color: #333;
+}
+
+.info-page p {
+  margin: 10px 0;
+  line-height: 1.6;
+  color: #444;
+  text-align: justify;
+}
+
+.info-images {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  margin-top: 20px;
+  flex-wrap: wrap; /* supaya responsif */
+}
+
+.info-logo {
+  height: 100px;
+  object-fit: contain;
+}
+
+.info-map {
+  max-width: 500px;
+  width: 100%;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+.routing-box {
+  position: absolute;
+  top: 145px;
+  left: 15px;
+  z-index: 1000;
+  background: #ffffff;
+  padding: 12px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  font-size: 13px;
+  width: 220px;   /* ❗ diperkecil */
+  border: 1px solid #e0e0e0;
+}
+
+.routing-box h3 {
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: bold;
+  text-align: center;
+  color: #005aa7;
+  border-bottom: 1px solid #00c6ff;
+  padding-bottom: 4px;
+}
+
+.routing-box label {
+  font-weight: 600;
+  font-size: 12px;
+  margin-top: 6px;
+  display: block;
+  color: #333;
+}
+
+.routing-box input, 
+.routing-box select {
+  width: 100%;               /* biar pas dengan box */
+  margin: 4px 0 8px;
+  padding: 6px 8px;          /* lebih ringkas */
+  font-size: 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  outline: none;
+  box-sizing: border-box;    /* ❗ penting supaya tidak melewati box */
+}
+
+.routing-box input:focus, 
+.routing-box select:focus {
+  border-color: #00c6ff;
+  box-shadow: 0 0 4px rgba(0,198,255,0.4);
+}
+
+.routing-box button {
+  width: 100%;               /* ❗ biar tidak keluar box */
+  padding: 8px;
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: bold;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-sizing: border-box;    /* ❗ biar sesuai lebar box */
+}
+
+#route-btn {
+  background: linear-gradient(90deg, #005aa7, #00c6ff);
+  color: white;
+}
+
+#route-btn:hover {
+  background: linear-gradient(90deg, #004080, #00a0d6);
+}
+
+#clear-btn {
+  background: #f0f0f0;
+  color: #333;
+}
+
+#clear-btn:hover {
+  background: #e0e0e0;
+}
+
+#toggle-routing {
+  position: absolute;
+  top: 80px;
+  left: 60px;   /* dari 15px → 60px */
+  z-index: 1100;
+  background: linear-gradient(90deg, #005aa7, #00c6ff);
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  padding: 8px 15px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: bold;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.3);
+  transition: all 0.3s ease;
+}
+#toggle-routing:hover {
+  background: linear-gradient(90deg, #004080, #00a0d6);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* --- Sidebar & filter --- */
+.sidebar-right h2 {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 15px;
+  color: #005aa7;
+}
+
+.filter-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 15px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.filter-card h3 {
+  font-size: 14px;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #333;
+}
+
+.custom-select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 13px;
+  font-family: 'Roboto', sans-serif;
+  outline: none;
+  transition: all 0.3s;
+}
+
+.custom-select:focus {
+  border-color: #00c6ff;
+  box-shadow: 0 0 6px rgba(0,198,255,0.4);
+}
+
+/* --- Info Panel --- */
+.info-panel .card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+  margin-top: 15px;
+}
+
+.info-panel .card-header {
+  background: linear-gradient(90deg, #005aa7, #00c6ff);
+  color: white;
+  padding: 10px 15px;
+}
+
+.info-panel .card-header h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.info-panel .card-body {
+  padding: 15px;
+}
+
+.info-panel .card-body p {
+  margin: 10px 0;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.info-panel .card-body i {
+  color: #005aa7;
+}
+
+body, html {
+  height: 100%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1; /* dorong footer ke bawah */
+}
+
+footer {
+  text-align: center;
+  font-size: 12px;
+  color: #888;
+  padding: 10px 0;
+  background: #f9f9f9; /* opsional */
+}
+
+.sidebar-right {
+  position: relative;
+  z-index: 2000;  /* pastikan selalu di atas routing box */
+}
+
+.logos {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px; /* jarak antar logo */
+  margin-bottom: 20px; /* jarak dengan teks di bawah */
+}
+
+.logos img {
+  height: 100px; /* ukuran default untuk UPN */
+}
+
+.logos img.bbws {
+  height: 80px; /* BBWS lebih kecil */
+}
+
+/* Untuk layar dengan lebar <= 768px (tablet/HP) */
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .map-container {
+    flex-direction: column; /* Peta di atas, sidebar di bawah */
+    height: auto;
+  }
+
+  #map {
+    height: 400px; /* Batasi tinggi peta di HP */
+  }
+
+  .sidebar-right {
+    width: 100%;   /* sidebar jadi penuh */
+    border-left: none;
+    border-top: 1px solid #ddd;
+  }
+
+  .hero {
+    height: auto;
+    padding: 40px 10px;
+  }
+
+  .hero h1 {
+    font-size: 28px;
+  }
+
+  .hero .text-content p {
+    font-size: 14px !important;
+  }
+
+  .cta-button {
+    font-size: 16px;
+    padding: 10px 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .routing-box {
+    position: relative;
+    width: 100%;
+    left: 0;
+    top: 0;
+    margin-bottom: 10px;
+  }
+
+  #toggle-routing {
+    left: 15px; /* jangan terlalu ke dalam */
+  }
+}
+
+.nav-info-btn {
+  text-align: center;
+  margin-top: 20px;
+}
+.nav-info-btn button {
+  background: linear-gradient(90deg, #005aa7, #00c6ff);
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+.nav-info-btn button:hover {
+  background: linear-gradient(90deg, #004080, #00a0d6);
+}
+
+.map-title {
+  font-size: 18px;
+  font-weight: bold;
+  text-align: center;
+  margin-top: 20px;
+  margin-bottom: 10px;
+  color: #005aa7;
+}
+.subtitle {
+  font-size: 14px;
+  font-style: italic;
+  margin-top: 5px;
+  color: #eaeaea;   /* abu-abu terang supaya tidak dominan */
+}
+
+/* --- RESPONSIVE UNTUK LAYAR KECIL --- */
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 10px;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 5px;
+  }
+
+  .hero {
+    height: auto;
+    padding: 30px 10px;
+    text-align: center;
+  }
+
+  .hero h1 {
+    font-size: 24px;
+    line-height: 1.3;
+  }
+
+  .hero .text-content p {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .cta-button {
+    font-size: 15px;
+    padding: 8px 16px;
+    margin-top: 12px;
+  }
+
+  .map-container {
+    flex-direction: column;
+    height: auto;
+  }
+
+  #map {
+    height: 380px;
+  }
+
+  .sidebar-right {
+    width: 100%;
+    border-left: none;
+    border-top: 1px solid #ddd;
+  }
+}
+
+/* Ukuran default peta di desktop */
+#map {
+  flex: 1;
+  height: 100%;
+  min-height: 400px;   /* supaya tidak 0 saat konten kosong */
+}
+
+/* Saat layar kecil (HP/tablet) */
+@media (max-width: 768px) {
+  #map {
+    height: 380px;   /* tinggi peta di HP */
+    min-height: 300px;
+  }
+}
+
+/* Tombol panah */
+.toggle-sidebar-btn {
+  position: absolute;
+  top: 100px;
+  right: 280px; /* posisinya sejajar tepi sidebar */
+  z-index: 2100;
+  background: #005aa7;
+  color: #fff;
+  border: none;
+  border-radius: 0 6px 6px 0;
+  padding: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: right 0.3s;
+}
+
+/* ======== Styling Logo GeoFlow ======== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Montserrat:wght@600&display=swap');
+
+.logo {
+  display: flex;
+  align-items: center;
+  font-family: 'Poppins', 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 22px;
+  color: #ffffff;
+  letter-spacing: 0.5px;
+}
+
+.logo span {
+  background: linear-gradient(90deg, #ffd700, #00c6ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 700;
+}
+
+.logo-img {
+  height: 42px;
+  margin-right: 10px;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.2));
+}
